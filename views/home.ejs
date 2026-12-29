@@ -1,16 +1,29 @@
 <%- include('./partials/head') %>
+
 <body>
 
     <% if (user) { %>
-        <h1>Welcome to the app, <%= user.username %></h1>
-        <form action="/auth/signout?_method=DELETE" method="POST">
+
+        <h1>Welcome to ReLife, <%= user.username %>!</h1>
+
+        <p>Give your items a second life.</p>
+
+        <form action="/auth/sign-out?_method=DELETE" method="POST">
             <button type="submit">Sign Out</button>
         </form>
+
         <p><a href="/dashboard">View Dashboard</a></p>
+
     <% } else { %>
-        <h1>Welcome to the app!</h1>
-        <a href="/auth/signup/">Sign Up</a>
-        <a href="/auth/signin">Sign In</a>
+
+        <h1>Welcome to ReLife!</h1>
+
+        <p>Give your items a second life.</p>
+        <p>A marketplace for selling and donating second-hand items.</p>
+
+        <a href="/auth/sign-up">Sign Up</a>
+        <a href="/auth/sign-in">Sign In</a>
+
     <% } %>
 
 </body>

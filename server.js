@@ -7,12 +7,14 @@ const app = express()
 const mongoose = require("mongoose")
 const methodOverride = require("method-override")
 const morgan = require("morgan")
-const session = require('express-session')
-const { MongoStore } = require('connect-mongo')
 
 const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
+
 const authCtrl = require('./controllers/auth')
+const session = require('express-session');
+
+const { MongoStore } = require("connect-mongo");
 
 
 // ---------- MONGODB CONNECTION ------------- //
@@ -27,26 +29,33 @@ app.use(express.urlencoded({ extended: false }))
 app.use(methodOverride("_method"))
 app.use(express.static('public'))
 app.use(morgan('dev'))
-app.use(session({
-  secret: process.env.SESSION_SECRET,
-  resave: false,
-  saveUninitialized: false,
-  cookie: {
-    maxAge: 1000 * 60 * 60 * 24 * 7
-  },
-  store: MongoStore.create({
-    mongoUrl: process.env.MONGODB_URI
-  })
-}))
-app.use(passUserToView)
 
-// ---------------- ROUTES ------------------- //
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 1000 * 60 * 60 * 24 * 7
+    }, 
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGODB_URI,
+    })
+}))
+
+app.use(passUserToView);
+
+// ---------------- ROUTES ------------------- /
+
+
 app.get('/', authCtrl.home)
-app.get('/auth/signup', authCtrl.showSignUpForm)
-app.post('/auth/signup', authCtrl.signUp)
-app.get('/auth/signin', authCtrl.showSignInForm)
-app.post('/auth/signin', authCtrl.signIn)
-app.delete('/auth/signout', authCtrl.signOut)
+app.get('/auth/sign-up', authCtrl.signUp)
+app.post('/auth/sign-up', authCtrl.signUpForm)
+
+app.get('/auth/sign-in', authCtrl.signIn)
+app.post('/auth/sign-in', authCtrl.signInForm)
+
+app.delete('/auth/sign-out', authCtrl.signOut)
+
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 // ------------ SERVER LISTENING ------------- //
