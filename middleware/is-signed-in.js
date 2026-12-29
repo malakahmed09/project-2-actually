@@ -3,7 +3,7 @@ const isSignedIn = (req, res, next) => {
         return next()
     }
 
-    res.redirect('/auth/signin')
+    res.redirect('/auth/sign-in')
 }
 
 module.exports = isSignedIn

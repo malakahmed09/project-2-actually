@@ -2,6 +2,9 @@
 
 <body>
 
+    <%- include('./partials/nav') %>
+    <main> 
+
     <% if (user) { %>
 
         <h1>Welcome to ReLife, <%= user.username %>!</h1>
@@ -17,14 +20,12 @@
     <% } else { %>
 
         <h1>Welcome to ReLife!</h1>
-
+        
+        <% } %>
         <p>Give your items a second life.</p>
         <p>A marketplace for selling and donating second-hand items.</p>
 
-        <a href="/auth/sign-up">Sign Up</a>
-        <a href="/auth/sign-in">Sign In</a>
-
-    <% } %>
+    </main>
 
 </body>
 </html>

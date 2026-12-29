@@ -46,7 +46,6 @@ app.use(passUserToView);
 
 // ---------------- ROUTES ------------------- /
 
-
 app.get('/', authCtrl.home)
 app.get('/auth/sign-up', authCtrl.signUp)
 app.post('/auth/sign-up', authCtrl.signUpForm)
