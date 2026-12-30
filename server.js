@@ -67,6 +67,8 @@ app.put('/profile', isSignedIn, usersCtrl.updateProfile )
 
 //items routes
 app.get('/items', itemsCtrl.index)
+app.get('/items/new', isSignedIn, itemsCtrl.newItem)
+app.post('/items', isSignedIn, itemsCtrl.create)
 
 // render the error page
 app.get('/*splat', (req, res) => {
