@@ -1,0 +1,60 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+
+    <main class="items-container">
+
+        <h1>All Items</h1>
+        <p>Discover second-hand items available for sale or donation.</p>
+
+        <!-- check if there are any items -->
+        <% if (allItems.length === 0) { %>
+            <p>No items available yet.</p>
+        <% } else { %>
+
+            <div class="items-grid">
+                <!-- loop through all items -->
+                <% allItems.forEach((item) => { %>
+                    <article class="item-card">
+
+                        <img src="<%= item.imageUrl %>"
+                            alt="<%= item.name %>"
+                            class="item-image">
+
+                        <p class="offer-type">
+                            <%= item.offerType %>
+                        </p>
+
+                        <h2><%= item.name %></h2>
+                        <p><%= item.category %></p>
+
+                        <!-- display the price based on the offer type -->
+                        <% if (item.offerType === 'Sale') { %>
+
+                            <p class="item-price">
+                                <%= item.price %> BHD
+                            </p>
+
+                        <% } else { %>
+                            <p class="item-price">Free</p>
+                        <% } %>
+
+                        <p>Condition: <%= item.condition %></p>
+                        <p>Location: <%= item.area %></p>
+
+                        <p class="item-status">
+                            <%= item.availability %>
+                        </p>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </main>
+
+</body>
+</html>

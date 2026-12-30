@@ -13,6 +13,7 @@ const passUserToView = require('./middleware/pass-user-to-view')
 
 const authCtrl = require('./controllers/auth')
 const usersCtrl = require('./controllers/users')
+const itemsCtrl = require('./controllers/items')
 
 const session = require('express-session');
 
@@ -59,10 +60,13 @@ app.delete('/auth/sign-out', authCtrl.signOut)
 
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
-// user profile route
+// user profile routes
 app.get('/profile', isSignedIn, usersCtrl.showProfile)
 app.get('/profile/edit', isSignedIn, usersCtrl.editProfile)
 app.put('/profile', isSignedIn, usersCtrl.updateProfile )
+
+//items routes
+app.get('/items', itemsCtrl.index)
 
 // render the error page
 app.get('/*splat', (req, res) => {
