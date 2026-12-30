@@ -12,6 +12,8 @@ const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 
 const authCtrl = require('./controllers/auth')
+const usersCtrl = require('./controllers/users')
+
 const session = require('express-session');
 
 const { MongoStore } = require("connect-mongo");
@@ -56,6 +58,9 @@ app.post('/auth/sign-in', authCtrl.signInForm)
 app.delete('/auth/sign-out', authCtrl.signOut)
 
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
+
+// user profile route
+app.get('/profile', isSignedIn, usersCtrl.showProfile)
 
 // render the error page
 app.get('/*splat', (req, res) => {

@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+
+<body>
+
+    <%- include('../partials/nav') %>
+
+    <main class="profile-container">
+
+        <h1>My Profile</h1>
+
+        <section class="profile-card">
+
+            <h2><%= currentUser.fullName %></h2>
+
+            <p>@<%= currentUser.username %></p>
+
+            <hr>
+
+            <h3>Personal Information</h3>
+
+            <p>
+                <strong>Full Name:</strong>
+                <%= currentUser.fullName %>
+            </p>
+
+            <p>
+                <strong>Username:</strong>
+                <%= currentUser.username %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= currentUser.email %>
+            </p>
+
+            <p>
+                <strong>Phone Number:</strong>
+                <%= currentUser.phoneNumber %>
+            </p>
+
+            <p>
+                <strong>Area:</strong>
+                <%= currentUser.area %>
+            </p>
+
+            <p>
+                <strong>Member Since:</strong>
+                <%= currentUser.createdAt.toLocaleDateString() %>
+            </p>
+
+        </section>
+
+        <a href="/">Return Home</a>
+
+    </main>
+
+</body>
+</html>
