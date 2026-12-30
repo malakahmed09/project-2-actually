@@ -9,8 +9,20 @@
 
     <form action = "/auth/sign-up" method= "post" >
         
+        <label for="fullName">Full Name: </label>
+        <input type="text" name="fullName">
+        <br>
         <label for="username">Username: </label>
         <input type="text" name="username">
+        <br>
+        <label for="email">Email: </label>
+        <input type="email" name="email">
+        <br>
+        <label for="phoneNumber">Phone Number: </label>
+        <input type="text" name="phoneNumber">
+        <br>
+        <label for="area">Area: </label>
+        <input type="text" name="area">
         <br>
         <label for="password">Password: </label>
         <input type="password" name="password">
@@ -20,6 +32,11 @@
         <br>
         <button type="Submit">Sign Up</button>
     </form>
+
+    <p> Already have account? 
+        <a href="/auth/sign-in">Sign In</a>
+    </p>
+
      </main>
 </body>
 </html>

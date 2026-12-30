@@ -1,14 +1,32 @@
 const mongoose = require('mongoose')
 
 const userSchema = new mongoose.Schema({ 
-    username: {
+     fullName: {
         type: String,
         required: true
+    }, 
+    username: {
+        type: String,
+        required: true,
+        unique: true
     },
+    email: {
+        type: String,
+        required: true
+    }, 
+    phoneNumber: {
+        type: String,
+        required: true
+    }, 
+    area: {
+        type: String,
+        required: true
+    }, 
     password: {
         type: String,
         required: true
-    }
+    }, 
+
 } ,{timestamps: true})
 
 const User = mongoose.model('User', userSchema)
