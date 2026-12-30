@@ -61,6 +61,8 @@ app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 // user profile route
 app.get('/profile', isSignedIn, usersCtrl.showProfile)
+app.get('/profile/edit', isSignedIn, usersCtrl.editProfile)
+app.put('/profile', isSignedIn, usersCtrl.updateProfile )
 
 // render the error page
 app.get('/*splat', (req, res) => {
